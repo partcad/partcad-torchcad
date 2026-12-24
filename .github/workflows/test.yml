@@ -1,0 +1,42 @@
+name: Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pytest:
+    name: Pytest (${{ matrix.os }}, ${{ matrix.python }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        # Each wheel of PyTorch that partcad.yaml names, and PyPI's elsewhere.
+        os: [ubuntu-24.04, ubuntu-24.04-arm]
+        python: ["3.11", "3.12", "3.13", "3.14"]
+        include:
+          - {os: windows-2025, python: "3.12"}
+          - {os: macos-15, python: "3.12"}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install what the part type asks for, PartCAD and its CAD kernel
+        shell: bash
+        run: |
+          python -m pip install pyyaml
+          python -c "import yaml; print(*yaml.safe_load(open('partcad.yaml', encoding='utf-8'))['partTypes']['torchcad']['pythonRequirements'], sep='\n')" > requirements.txt
+          python -m pip install pytest cadquery-ocp-novtk==7.9.3.1.1 -r requirements.txt
+          python -m pip install --no-deps partcad
+      # The tests that build a part are skipped where one of these is missing.
+      - name: Check that nothing will be skipped
+        run: python -c "import torch, torchcad, OCP, conftest, mesh_brep; print(torch.__version__)"
+      - name: Pytest
+        run: python -m pytest -c /dev/null --rootdir . -p no:cacheprovider .

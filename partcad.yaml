@@ -10,8 +10,8 @@ desc: |
   YAML file of parameters, primitives and operations on them, built into a solid
   whose flat faces are flat and whose edges are sharp.
 
-# What this was run with.
-partcad: ">=0.10.133"
+# The oldest release this was run with.
+partcad: ">=0.10.107"
 
 partTypes:
   torchcad:

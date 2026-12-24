@@ -9,7 +9,7 @@ measured and goes into assemblies like any other.
 dependencies:
   torchcad:
     type: git
-    url: <this repository>
+    url: https://github.com/partcad/partcad-torchcad
 
 parts:
   bracket:                          # bracket.yaml, or what `path:` names
