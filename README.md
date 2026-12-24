@@ -86,7 +86,7 @@ TorchCAD 0.1.0 has no fillets, chamfers or general polygons.
 
 Python 3.11 to 3.14 (the `pythonVersion:` of the package the part is in), and a
 64-bit x86 or ARM Linux, Windows, or a Mac with Apple silicon: PyTorch has no
-build for the others. It has been run on x86 Linux, on Python 3.11 and 3.12.
+build for the others. Its tests run on all of these.
 
 Parts are built on the CPU, on every machine, so that they are the same part on each. On
 Linux PyTorch's CPU builds are installed, named in `partcad.yaml` by file and digest,
@@ -98,7 +98,9 @@ nothing of it is in this package.
 ## Tests
 
 ```shell
-PYTHONPATH=<a PartCAD checkout>/src pytest -c /dev/null --rootdir . .
+pip install pytest cadquery-ocp-novtk==7.9.3.1.1 torch torchcad==0.1.0
+pip install --no-deps partcad
+pytest
 ```
 
-The ones that build a part need TorchCAD, OCP and `partcad`, and are skipped without them.
+The ones that build a part are skipped where TorchCAD, OCP or PartCAD is missing.

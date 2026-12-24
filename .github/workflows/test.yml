@@ -39,4 +39,4 @@ jobs:
       - name: Check that nothing will be skipped
         run: python -c "import torch, torchcad, OCP, conftest, mesh_brep; print(torch.__version__)"
       - name: Pytest
-        run: python -m pytest -c /dev/null --rootdir . -p no:cacheprovider .
+        run: python -m pytest
